@@ -166,7 +166,12 @@ export const getUserSubscription = internalQuery({
 
     const identity = await ctx.auth.getUserIdentity();
 
-    const user: any = await ctx.runQuery(api.users.getUserById, { clerkId: identity?.subject! });
+    const user: any = identity?.subject
+      ? await ctx.db
+          .query("users")
+          .withIndex("by_clerkId", (q) => q.eq("clerkId", identity.subject))
+          .first()
+      : null;
 
     if (!user) {
       throw new Error("User not found");
