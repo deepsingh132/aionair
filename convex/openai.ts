@@ -188,7 +188,10 @@ export const getUserSubscription = internalQuery({
 export const reduceFreeThumbnailsCount = internalMutation({
   args: { userId: v.string() },
   handler: async (ctx, { userId }) => {
-    const user: any = await ctx.runQuery(api.users.getUserById, { clerkId: userId });
+    const user: any = await ctx.db
+      .query("users")
+      .withIndex("by_clerkId", (q) => q.eq("clerkId", userId))
+      .first();
 
     if (!user) {
       throw new Error("User not found");
