@@ -166,7 +166,7 @@ export const getUserSubscription = internalQuery({
 
     const identity = await ctx.auth.getUserIdentity();
 
-    const user = await getUserById(ctx, { clerkId: identity?.subject! });
+    const user: any = await ctx.runQuery(api.users.getUserById, { clerkId: identity?.subject! });
 
     if (!user) {
       throw new Error("User not found");
@@ -183,7 +183,7 @@ export const getUserSubscription = internalQuery({
 export const reduceFreeThumbnailsCount = internalMutation({
   args: { userId: v.string() },
   handler: async (ctx, { userId }) => {
-    const user = await getUser(ctx, { clerkId: userId });
+    const user: any = await ctx.runQuery(api.users.getUserById, { clerkId: userId });
 
     if (!user) {
       throw new Error("User not found");
@@ -223,7 +223,7 @@ export const generateThumbnailAction = action({
       n: 1,
     });
 
-    const url = response.data[0].url;
+    const url = response.data?.[0]?.url;
 
     if (!url) {
       throw new Error("Error generating thumbnail");

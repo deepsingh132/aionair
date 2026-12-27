@@ -15,7 +15,7 @@
 
   </div>
 
-  <h1 align="center">OnAir.ai Podcast Platform</h1>
+  <h1 align="center">Aionair — AI Podcast Platform</h1>
 
   ![GitHub deployments](https://img.shields.io/github/deployments/deepsingh132/aionair/production?label=build)
   [![Docker Image CI](https://github.com/deepsingh132/aionair/actions/workflows/docker-image.yml/badge.svg)](https://github.com/deepsingh132/aionair/actions/workflows/docker-image.yml)

@@ -241,8 +241,9 @@ export default function Payments() {
                   <div className="flex flex-col w-full mx-auto">
                     <p className="flex md:flex-row flex-col relative justify-between md:items-center text-base text-slate-300">
                       <span className="flex items-center self-start gap-2">
-                          Your current plan is the {planDetails?.plan?.charAt(0).toUpperCase()! + planDetails?.plan?.slice(1)
-                            ?? "Free"} plan{" "}
+                          Your current plan is the {planDetails?.plan
+                            ? planDetails.plan.charAt(0).toUpperCase() + planDetails.plan.slice(1)
+                            : "Free"} plan{" "}
                         {
                           // display billed annually if the planDetails.endsOn date is greater than 31 days from now
                           planDetails?.endsOn! >

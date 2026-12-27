@@ -9,7 +9,7 @@ import { ErrorBoundary } from "react-error-boundary";
 const manrope = Manrope({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "OnAirAI",
+  title: "Aionair — AI podcast studio",
   description: "Generate podcasts in your language on the fly using AI",
   icons: {
     icon: '/icons/miclogo.svg'
